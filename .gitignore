@@ -1,3 +1,4 @@
+
 # Python virtual environments
 .venv/
 venv/
@@ -16,5 +17,4 @@ __pycache__/
 *.log
 
 # Generated atmospheric sensor data
-atmospheric_data.csv
-combined_atmospheric_data.csv
+data/

@@ -5,6 +5,7 @@ import adafruit_mpl115a2 as mpl
 import time
 from datetime import datetime
 import csv
+from pathlib import Path
 
 # Initializes I2C
 i2c = busio.I2C(board.SCL, board.SDA) # Identifies the GPIO pins
@@ -19,9 +20,20 @@ sensor_end_time = 30 # Set how long the sensors are recording (s)
 start_time = time.monotonic() # Record the time when program starts
 elapsed_time = 0              # Set starting value for elapsed time
 
+# Store current data and time
+session_timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+
+# Store unique filename for each session
+filename = f"atmospheric_{session_timestamp}.csv"
+
+# Store results in dedicated folder
+data_dir = Path("data")
+data_dir.mkdir(exist_ok=True)
+file_path = data_dir / filename
+
 try:
     # Open CSV file
-    with open("combined_atmospheric_data.csv", "a", newline="") as file:
+    with open(file_path, "x", newline="") as file:
 
         # Initialize CSV writer
         writer = csv.writer(file)
