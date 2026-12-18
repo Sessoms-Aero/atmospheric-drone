@@ -14,8 +14,8 @@ i2c = busio.I2C(board.SCL, board.SDA) # Identifies the GPIO pins
 humidity_sensor = si.SI7021(i2c)
 pressure_sensor = mpl.MPL115A2(i2c)
 
-sensor_int_time = 2  # Set sampling interval for sensors (s)
-sensor_end_time = 30 # Set how long the sensors are recording (s)
+sensor_int_time = 2   # Set sampling interval for sensors (s)
+sensor_end_time = 600 # Set how long the sensors are recording (s)
 
 start_time = time.monotonic() # Record the time when program starts
 elapsed_time = 0              # Set starting value for elapsed time
